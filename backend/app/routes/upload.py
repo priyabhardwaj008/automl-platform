@@ -16,7 +16,7 @@ async def upload_csv(file: UploadFile = File(...)):
         include=["object"]
     ).columns.tolist()
 
-    missing_values = df.isnull().sum().sum()
+    missing_values = int(df.isnull().sum().sum())
 
     return {
         "filename": file.filename,
@@ -25,5 +25,5 @@ async def upload_csv(file: UploadFile = File(...)):
         "column_names": list(df.columns),
         "numeric_columns": numeric_columns,
         "categorical_columns": categorical_columns,
-        "missing_values": int(missing_values)
+        "missing_values": missing_values
     }
